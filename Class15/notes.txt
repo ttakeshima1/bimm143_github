@@ -1,0 +1,61 @@
+Nano is a simple text editor.
+Some key UNIX commands include
+
+- pwd: Print Working Dir (where are we)
+- cd: Change Directory (move around)
+- ls: List files in current Dir
+- mkdir: Make a new Dir (new folder)
+- less: Pager to read txt files
+- rm: ReMove, i.e. delete BE CAREFULL!!!
+
+> Q. Can you list out all PDF files in your Downloads?
+
+ls ~/Downloads/*.pdf
+
+> Q. Can I create a new dir in my ~/Downloads dir called pdfs
+
+mkdir ~/Downloads/pdfs
+
+> Q. Can I move all my Downloads pdf files to my new pdfs dir (i.e. tidy up all my PDF files...)
+
+mv ~/Downloads/*.pdf ~/Downloads/pdfs/.
+
+Change the permissions on our AWS keyfile:
+
+chmod 400 "~/Downloads/bimm143_ttakeshima.pem"
+
+# Save the keyfile to a shell variable $KEY
+KEY="/c/Users/tytak/Downloads/bimm143_ttakeshima.pem"
+SERVER="ubuntu@ec2-35-88-220-203.us-west-2.compute.amazonaws.com"
+
+# Connect to remote machine
+ssh -i $KEY $SERVER
+
+> Q1. What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+
+Star character acts as a wild card, matches anything ending with ".faa.gz" for example.
+
+> Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+
+There are 57055 sequences that are in mouse.1.protein.faa
+
+scp -i $KEY $SERVER:/home/ubuntu/work/mm-second.x.zebrafish.tsv .
+
+> Q3. What happens if you run the above head command without the > mm-first.fa part?
+
+Running head -11 mouse.1.protein.faa without > prints the first 11 lines to your terminal instead of saving them
+
+> Q4. What happens if you were to use two ‘>’ symbols (i.e. >> mm-first.fa)?
+
+The >> operator double angle brackets appends to existing file instead of overwriting
+
+> Q5. How would you determine how many sequences are in the mm-second.fa file?
+
+Run grep -c ">" mm-second.fa creates around 80 sequences
+
+
+
+
+
+
+
